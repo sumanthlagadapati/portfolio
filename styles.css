@@ -329,6 +329,76 @@ main {
     box-shadow: 0 5px 15px rgba(45, 212, 191, 0.2);
 }
 
+/* Scroll to Top Button */
+#scrollToTopBtn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(30px);
+}
+#scrollToTopBtn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    animation: fadeInBtn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#scrollToTopBtn:not(.show) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(40px);
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: slideOutBtn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideOutBtn {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+}
+
+@keyframes fadeInBtn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adjusted animation speed for scroll-to-top button */
+#scrollToTopBtn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+#scrollToTopBtn:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 24px rgba(45,212,191,0.3);
+}
+
 /* Footer */
 footer {
     padding: 2rem 0;
